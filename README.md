@@ -2,6 +2,19 @@
 
 Finora is a full-stack expense tracking application that helps users manage their finances by tracking income and expenses, visualizing financial data, and providing insightful dashboards. 
 
+![Finora dashboard](docs/screenshots/dashboard-light.png)
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/dashboard-dark.png" alt="Dashboard in dark mode" /></td>
+    <td><img src="docs/screenshots/reports-light.png" alt="Reports page" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Dashboard · dark mode</sub></td>
+    <td align="center"><sub>Reports</sub></td>
+  </tr>
+</table>
+
 ## Features
 - Secure authentication (sign up with optional photo, login, persistent sessions)
 - Dashboard: balance, monthly income/expenses with month-over-month change, savings rate, 6-month cash flow, spending by category, budget progress, daily spending
