@@ -1,0 +1,144 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Brand: royal finance blue */
+  --color-brand-50: #eff4ff;
+  --color-brand-100: #dbe6fe;
+  --color-brand-200: #bfd3fe;
+  --color-brand-300: #93b4fd;
+  --color-brand-400: #6090fa;
+  --color-brand-500: #3b6ef6;
+  --color-brand-600: #2552eb;
+  --color-brand-700: #1d40d8;
+  --color-brand-800: #1e36af;
+  --color-brand-900: #1e338a;
+  --color-brand-950: #172154;
+
+  /* Neutral ink / surfaces */
+  --color-ink-900: #0b1220;
+  --color-ink-800: #131c2e;
+  --color-ink-700: #1e293b;
+  --color-surface: #f5f7fb;
+  --color-panel: #ffffff;
+  --color-line: #e5e8f0;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --shadow-pop: 0 12px 32px -8px rgba(16, 24, 40, 0.18), 0 4px 8px -4px rgba(16, 24, 40, 0.08);
+
+  --animate-fade-in: fade-in 0.18s ease-out;
+  --animate-scale-in: scale-in 0.18s ease-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: translateY(6px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+
+/* Dark theme: remap the neutral scale and soften tints so existing utilities adapt. */
+@layer theme {
+  :root.dark {
+    color-scheme: dark;
+    --color-surface: #0a0f1c;
+    --color-panel: #111827;
+    --color-line: #1f2937;
+
+    --color-slate-50: #161f31;
+    --color-slate-100: #1b2538;
+    --color-slate-200: #273247;
+    --color-slate-300: #3a4760;
+    --color-slate-400: #6b7a93;
+    --color-slate-500: #8e9bb2;
+    --color-slate-600: #a9b5c8;
+    --color-slate-700: #c5cfdd;
+    --color-slate-800: #dde4ee;
+    --color-slate-900: #f1f5f9;
+
+    --color-brand-50: rgb(74 122 247 / 0.14);
+    --color-brand-100: rgb(74 122 247 / 0.22);
+    --color-brand-200: rgb(74 122 247 / 0.35);
+    --color-brand-600: #4a7af7;
+    --color-brand-700: #93b4fd;
+    --color-brand-900: #dbe6fe;
+
+    --color-emerald-50: rgb(16 185 129 / 0.12);
+    --color-emerald-200: rgb(16 185 129 / 0.3);
+    --color-emerald-600: #10b981;
+    --color-emerald-700: #6ee7b7;
+
+    --color-rose-50: rgb(244 63 94 / 0.12);
+    --color-rose-200: rgb(244 63 94 / 0.3);
+    --color-rose-600: #f43f5e;
+    --color-rose-700: #fda4af;
+
+    --color-amber-50: rgb(245 158 11 / 0.12);
+    --color-amber-200: rgb(245 158 11 / 0.3);
+    --color-amber-600: #f59e0b;
+    --color-amber-700: #fcd34d;
+
+    --color-violet-50: rgb(139 92 246 / 0.14);
+    --color-violet-600: #a78bfa;
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-pop: 0 16px 40px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  body {
+    @apply bg-surface text-slate-800;
+    overflow-x: hidden;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    @apply bg-brand-100 text-brand-900;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-panel rounded-xl border border-line shadow-[var(--shadow-card)];
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .field {
+    @apply w-full h-10 rounded-lg border border-line bg-panel px-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 disabled:bg-slate-50 disabled:text-slate-500;
+  }
+  .field-label {
+    @apply block text-[13px] font-medium text-slate-700 mb-1.5;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-slate-300) transparent;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-md bg-slate-200/70;
+  }
+}
+
+/* Recharts: remove focus outline on click */
+.recharts-wrapper *:focus {
+  outline: none;
+}
