@@ -3,7 +3,8 @@ import { BASE_URL } from "./apiPaths";
 
 const axiosInstance = axios.create({
   baseURL: BASE_URL,
-  timeout: 15000,
+  // generous: free hosting tiers can take ~50 s to wake from sleep
+  timeout: 60000,
   headers: { Accept: "application/json" },
 });
 

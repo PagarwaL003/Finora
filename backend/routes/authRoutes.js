@@ -7,8 +7,8 @@ const {
   getUserInfo,
   updateProfile,
   changePassword,
-  uploadImage,
 } = require("../controllers/authController");
+const { uploadImage } = require("../controllers/imageController");
 
 const router = express.Router();
 

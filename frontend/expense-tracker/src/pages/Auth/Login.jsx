@@ -9,6 +9,7 @@ import { API_PATHS } from "../../utils/apiPaths";
 import axiosInstance, { getErrorMessage } from "../../utils/axiosInstance";
 import { UserContext } from "../../context/userContext";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
+import { useSlowNotice } from "../../hooks/useSlowNotice";
 
 const Login = () => {
   useDocumentTitle("Sign in");
@@ -17,6 +18,7 @@ const Login = () => {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
+  const slow = useSlowNotice(loading);
   const { login } = useContext(UserContext);
   const navigate = useNavigate();
 
@@ -74,6 +76,7 @@ const Login = () => {
         <Button type="submit" size="lg" className="w-full !mt-6" loading={loading} iconRight={loading ? undefined : LuArrowRight}>
           Sign in
         </Button>
+        {slow && <p className="text-xs text-slate-500 text-center">Waking up the server — this can take up to a minute on first visit.</p>}
       </form>
 
       <p className="text-sm text-slate-500 mt-6 text-center">

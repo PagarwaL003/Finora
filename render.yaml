@@ -1,0 +1,21 @@
+# Render Blueprint: Finora API (Express + MongoDB)
+# Render → New → Blueprint → pick this repo. You'll be asked for MONGO_URL.
+services:
+  - type: web
+    name: finora-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGO_URL
+        sync: false # paste your Atlas connection string when prompted
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d

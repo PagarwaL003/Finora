@@ -34,6 +34,15 @@ Backend `backend/.env` (see `backend/.env.example`): `PORT`, `MONGO_URL`, `JWT_S
 
 Frontend: optional `VITE_API_URL` in `frontend/expense-tracker/.env` (default `http://localhost:8000`).
 
+## Deploy (Atlas + Render + Vercel)
+
+1. **Database:** create a free M0 cluster on [MongoDB Atlas](https://www.mongodb.com/cloud/atlas), add a database user, allow network access from `0.0.0.0/0`, and copy the connection string (`mongodb+srv://...`, with your password and a database name such as `/finora`).
+2. **API on Render:** [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/PagarwaL003/Finora) uses `render.yaml`. Paste the Atlas string as `MONGO_URL`; `JWT_SECRET` is generated for you. Note the service URL, e.g. `https://finora-api.onrender.com`.
+3. **Frontend on Vercel:** [import the repo](https://vercel.com/new), set **Root Directory** to `frontend/expense-tracker`, and add the environment variable `VITE_API_URL` = your Render URL. Deploy.
+4. *(Optional)* On Render, set `CLIENT_URL` to your Vercel URL to restrict CORS to it.
+
+The Render free tier sleeps after ~15 minutes idle, so the first request can take up to a minute; the app shows a notice while it wakes. Profile photos are stored in MongoDB, so they survive restarts.
+
 ## Folder Structure
 
 ```

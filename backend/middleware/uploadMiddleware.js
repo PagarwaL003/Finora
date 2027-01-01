@@ -1,22 +1,8 @@
-const path = require("path");
 const multer = require("multer");
 
-// configure storage
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, path.join(__dirname, "..", "uploads"));
-  },
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase();
-    const base = path
-      .basename(file.originalname, ext)
-      .replace(/[^a-z0-9_-]/gi, "_")
-      .slice(0, 40);
-    cb(null, `${Date.now()}-${base}${ext}`);
-  },
-});
+// keep the file in memory; the controller stores it in MongoDB
+const storage = multer.memoryStorage();
 
-// file filter
 const fileFilter = (req, file, cb) => {
   const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
   if (allowedTypes.includes(file.mimetype)) {
@@ -28,6 +14,6 @@ const fileFilter = (req, file, cb) => {
   }
 };
 
-const upload = multer({ storage, fileFilter, limits: { fileSize: 2 * 1024 * 1024 } });
+const upload = multer({ storage, fileFilter, limits: { fileSize: 2 * 1024 * 1024, files: 1 } });
 
 module.exports = upload;
